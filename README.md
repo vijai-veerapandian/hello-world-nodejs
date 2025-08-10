@@ -306,7 +306,7 @@ The project includes two Dockerfiles:
 
 ## API Endpoints
 
--   `GET /` - Returns "Hello, World! version1"
+-   `GET /` - Returns the main HTML page.
 -   `GET /api/health` - Returns server health status as JSON.
 
 ## Security Features
@@ -323,15 +323,18 @@ The project includes two Dockerfiles:
 .
 ├── .github/workflows/     # CI/CD pipeline configuration (e.g., GitHub Actions)
 ├── tests/                 # Test files
-│   └── server.test.js     # Application tests
+│   └── server.test.js
+├── public/                # Static files for the UI
+│   ├── index.html
+│   └── style.css
 ├── .dockerignore          # Docker build exclusions
 ├── Dockerfile             # Production container configuration
 ├── Dockerfile.dev         # Development container configuration
 ├── jest.config.js         # Jest testing configuration
 ├── package.json           # NPM configuration and dependencies
 ├── README.md              # This file
-└── server.js              # Main application file
 └── suppressions.xml       # This file will suppress express version check
+└── server.js              # Main application file
 
 ```
 

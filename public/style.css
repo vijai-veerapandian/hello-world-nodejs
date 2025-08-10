@@ -1,0 +1,138 @@
+body,
+html {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    background-image:
+        radial-gradient(white, rgba(255, 255, 255, .2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255, 255, 255, .15) 1px, transparent 30px),
+        radial-gradient(white, rgba(255, 255, 255, .1) 2px, transparent 40px),
+        radial-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .1) 2px, transparent 30px);
+    background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+    background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+    animation: move-stars 200s linear infinite;
+}
+
+@keyframes move-stars {
+    from {
+        background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+    }
+
+    to {
+        background-position: -10000px 5000px, -10000px 5000px, -10000px 5000px, -10000px 5000px;
+    }
+}
+
+.scene {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.planet {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at 30% 30%, #87CEEB, #1E90FF);
+    border-radius: 50%;
+    box-shadow:
+        -10px -10px 20px rgba(0, 0, 0, 0.5) inset,
+        5px 5px 15px rgba(255, 255, 255, 0.2) inset,
+        0 0 20px #1E90FF;
+    position: absolute;
+}
+
+.orbit {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    animation: orbit-rotation 20s linear infinite;
+}
+
+@keyframes orbit-rotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.satellite-container {
+    position: absolute;
+    top: -30px;
+    /* Adjust position on orbit */
+    left: 50%;
+    transform: translateX(-50%);
+    /* Counter-rotate the satellite so it stays upright */
+    animation: satellite-counter-rotation 20s linear infinite;
+}
+
+@keyframes satellite-counter-rotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+.satellite {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.satellite-body {
+    width: 160px;
+    height: 40px;
+    background: #c0c0c0;
+    /* Silver */
+    border: 2px solid #808080;
+    /* Gray */
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.satellite-body p {
+    color: #000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.solar-panel {
+    width: 60px;
+    height: 30px;
+    background: #00008b;
+    /* Dark Blue */
+    border: 2px solid #4682b4;
+    /* Steel Blue */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.solar-panel.left {
+    left: -65px;
+    /* Position to the left of the body */
+}
+
+.solar-panel.right {
+    right: -65px;
+    /* Position to the right of the body */
+}
